@@ -1,0 +1,43 @@
+# Rewrites data/brief.json from the public security feeds every morning and
+# commits it, so the published site keeps moving with nobody's laptop open.
+#
+# Works with no secrets at all: the feed's own summary is used and the brief
+# records that it came from "feeds". If an ANTHROPIC_API_KEY secret is added,
+# the same script also writes a plain-English "why it matters" line and the
+# brief records "feeds + model".
+name: daily brief
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC daily; GitHub runs cron late under load
+  workflow_dispatch:
+
+permissions:
+  contents: write           # the only privilege it gets, and only to commit the brief
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Fetch the feeds and write the brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/fetch_brief.py
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- data/brief.json; then
+            echo "no change today"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/brief.json
+          git commit -m "brief: $(date -u +%Y-%m-%d)"
+          git push

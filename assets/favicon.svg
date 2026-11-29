@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Cyber Drill">
+  <rect width="32" height="32" rx="3" fill="#1b1a17"/>
+  <path d="M8 9h16M8 15h16M8 21h10" stroke="#f7f5ef" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20.5 22.5l2.2 2.2 4.3-4.6" stroke="#73c293" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

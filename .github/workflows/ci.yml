@@ -1,0 +1,40 @@
+# Every push and pull request: the bank must validate and the logic must pass.
+# Nothing here needs write access, so it is not given any.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # pinned to a commit, not a tag: a tag can be moved under you
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate the question bank
+        run: python3 check_bank.py
+
+      - name: Scheduling and queue logic
+        run: node test/test_logic.js
+
+      - name: data/bank.json matches bank.jsonl
+        run: |
+          python3 scripts/build_bank.py
+          if ! git diff --quiet -- data/bank.json; then
+            echo "::error file=data/bank.json::data/bank.json is stale. Run: python3 scripts/build_bank.py"
+            git --no-pager diff --stat -- data/bank.json
+            exit 1
+          fi
+
+      - name: Page hardening (CSP, no inline code, no third-party origins)
+        run: python3 scripts/check_page.py

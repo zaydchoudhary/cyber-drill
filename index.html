@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Everything is first-party, so the policy can be strict: no inline script, no
+     inline style, no third-party anything. The only outbound connection allowed is
+     the Anthropic API, and only because a reader may supply their own key. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.anthropic.com; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Cyber Drill — IT and cybersecurity interview practice</title>
+<meta name="description" content="Spaced-repetition practice for IT and cybersecurity interviews: concept questions graded against a rubric, plus a daily security brief.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the question</a>
+<div class="page">
+  <header>
+    <div class="masthead">
+      <h1 class="wordmark"><a href="#">Cyber Drill</a></h1>
+      <nav aria-label="Views">
+        <button class="tab" type="button" data-view="drill" aria-current="page">Drill</button>
+        <button class="tab" type="button" data-view="brief">Brief</button>
+        <button class="tab" type="button" data-view="progress">Progress</button>
+        <button class="tab" type="button" data-view="about">About</button>
+      </nav>
+    </div>
+    <div class="colophon" id="colophon"></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="leaf"><h2>Loading the question set</h2></section>
+  </main>
+</div>
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

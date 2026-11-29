@@ -1,0 +1,5 @@
+# the personal run log and the pre-rewrite bank stay off the public repo
+notes.md
+bank-v1-archive.jsonl
+build/
+.DS_Store
