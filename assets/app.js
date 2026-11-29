@@ -102,7 +102,11 @@
     state.tier = lsGet(KEY.tier, "mixed");
     state.topic = lsGet(KEY.topic, "");
     routeFromHash();
-    window.addEventListener("hashchange", function () { routeFromHash(); draw(); });
+    window.addEventListener("hashchange", function () {
+      routeFromHash();
+      // a #q=... link has to rebuild the sitting, not just redraw the one on screen
+      if (state.jumpTo && state.questions.length) newSitting(); else draw();
+    });
 
     var claude = window.claude && window.claude.use ? window.claude : null;
     var ready = claude
