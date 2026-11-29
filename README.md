@@ -4,7 +4,7 @@ Spaced-repetition practice for IT and cybersecurity interviews. Concept question
 human interviewer actually asks, marked against a rubric, scheduled so the ones you get wrong come
 back sooner. Plus a security brief that refreshes every morning.
 
-**→ https://zaydchoudhary.github.io/cyber-drill/**
+**→ https://zaydchoudhary.me/cyber-drill/**
 
 No account, no server, no tracking, no third-party anything. Your progress stays in your browser.
 

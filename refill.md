@@ -6,7 +6,7 @@ The one procedure for keeping the drill fresh and accurate. The scheduled task
 - **Source of truth:** `~/Documents/Cyber Drill/bank.jsonl` (one JSON object per line). That
   folder is now a git repository published as a public website, so anything written here reaches
   other students — hold it to that standard.
-- **Public site:** https://zaydchoudhary.github.io/cyber-drill/ — served from the repo root.
+- **Public site:** https://zaydchoudhary.me/cyber-drill/ — served from the repo root.
   `data/bank.json` and `data/brief.json` are what the site loads; both are generated, never
   hand-edited.
 - **Zayd's private copy:** the Claude artifact at
