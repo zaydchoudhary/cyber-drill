@@ -73,6 +73,7 @@
     m.replaceChildren(node);
   }
   function pct(n) { return Math.round(n * 100) + "%"; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   /* ------------------------------------------------------------- storage */
   function lsGet(k, fallback) {
@@ -212,9 +213,6 @@
     // Only what you need while answering. The counts live on Progress, where
     // you go to look at them, instead of sitting above every question.
     if (state.view === "drill") {
-      if (state.queue.length) {
-        kids.push(el("span", { text: Math.min(state.at + 1, state.queue.length) + " of " + state.queue.length }));
-      }
       var set = el("span", { class: "set" });
       ["easy", "hard", "mixed"].forEach(function (t) {
         set.append(el("button", {
@@ -246,25 +244,27 @@
     if (state.at >= state.queue.length) return viewDone();
 
     var q = state.queue[state.at], prev = state.progress[q.id];
-    var gut = el("div", { class: "gutter" }, [
-      el("span", { class: "no", text: "Q" + (state.at + 1) }),
-      el("span", { text: q.id })
+    var bits = [q.tier, TOPICS[q.topic] || q.topic,
+                q.type === "mc" ? "one answer" : "spoken or written",
+                prev ? "box " + prev.box : "first look"];
+    var top = el("p", { class: "topline" }, [
+      el("span", { class: "count",
+                   text: pad(state.at + 1) + " / " + pad(state.queue.length) })
     ]);
-    var meta = el("p", { class: "rubricline" }, [
-      el("b", { text: q.tier }),
-      document.createTextNode(" — " + (TOPICS[q.topic] || q.topic) + " · "),
-      document.createTextNode(q.type === "mc" ? "one answer" : "spoken or written"),
-      document.createTextNode(prev ? " · box " + prev.box : " · first look"),
-      q.addedOn === L.today() ? el("span", { class: "new", text: " · new today" }) : null
-    ]);
-    var body = el("div", { class: "body" }, [
-      meta,
+    bits.forEach(function (b) {
+      top.append(el("span", { class: "dot", "aria-hidden": "true" }), el("span", { text: b }));
+    });
+    if (q.addedOn === L.today()) {
+      top.append(el("span", { class: "dot", "aria-hidden": "true" }),
+                 el("span", { class: "new", text: "new today" }));
+    }
+    mount(el("article", { class: "problem" }, [
+      top,
       el("h2", { class: "ask" }, [rich(q.q)]),
       q.type === "mc" ? optionList(q) : writingDesk(q),
       el("div", { id: "marked", "aria-live": "polite" }),
       tutorPanel(q)
-    ]);
-    mount(el("article", { class: "problem" }, [gut, body]));
+    ]));
     if (q.type !== "mc") {
       var ta = document.getElementById("answer");
       if (ta) ta.focus();
@@ -338,12 +338,6 @@
     }
   }
 
-  function mark(correct) {
-    var g = document.querySelector(".gutter");
-    if (g) g.append(el("span", { class: "mark " + (correct ? "ok" : "no"),
-                                 text: correct ? "✓" : "✗", "aria-hidden": "true" }));
-  }
-
   function markMC(q, choice) {
     var correct = choice === q.answer;
     state.marked = { correct: correct, chose: q.choices[choice] };
@@ -354,7 +348,6 @@
       else if (i === choice) b.classList.add("chosen-wrong");
       else b.classList.add("muted");
     });
-    mark(correct);
     var out = document.getElementById("marked");
     out.replaceChildren(
       el("div", { class: "marked" }, [
@@ -493,7 +486,6 @@
         document.createTextNode(ok ? "Good enough for the room" : "Not there yet"),
         el("span", { class: "tally", text: hits.length + " of " + q.rubric.length + " · " + pct(ratio) })
       ]));
-      mark(ok);
     } else {
       box.append(el("p", { class: "verdict", text: "The rubric" }));
       box.append(p("Mark yourself honestly. The spacing only helps if the input is true."));
@@ -711,10 +703,9 @@
       ]));
     }
     var wrap = el("section", {}, [
-      el("p", { class: "rubricline" }, [
-        el("b", { text: "The brief" }),
-        document.createTextNode(" — " + (b.date || "") + " · " + b.items.length + " items"
-          + (b.generatedBy ? " · " + b.generatedBy : ""))
+      el("p", { class: "topline" }, [
+        el("span", { text: (b.date || "") + " · " + b.items.length + " items"
+          + (b.generatedBy ? " · " + b.generatedBy : "") })
       ])
     ]);
     b.items.forEach(function (it) {
@@ -783,10 +774,9 @@
     }
 
     mount(el("section", {}, [
-      el("p", { class: "rubricline" }, [
-        el("b", { text: "Progress" }),
-        document.createTextNode(" — " + seen + " of " + state.questions.length + " attempted · "
-          + due + " due now · " + (state.meta.streak || 0) + " day streak")
+      el("p", { class: "topline" }, [
+        el("span", { text: seen + " of " + state.questions.length + " attempted · "
+          + due + " due now · " + (state.meta.streak || 0) + " day streak" })
       ]),
       table("By set", byTier),
       table("By topic", byTopic),
