@@ -132,10 +132,17 @@ From `~/Documents/Cyber Drill`:
    against a failing bank.
 3. `python3 scripts/build_bank.py` to regenerate `data/bank.json`, then `node test/test_logic.js`
    and `python3 scripts/check_page.py`.
-4. Commit and push, so the public site gets it:
-   `git add -A && git commit -m "bank: <what changed>" && git push`
-   If the push fails because there is no upstream or no credentials, stop and say so in the run
-   summary — do not improvise around it.
+4. Commit and push, so the public site gets it. **Pull first** — the `daily brief` workflow
+   commits `data/brief.json` to `main` on its own schedule, so the remote has almost certainly
+   moved since the last run:
+   ```
+   git add -A && git commit -m "bank: <what changed>"
+   git pull --rebase origin main && git push origin main
+   ```
+   A rebase conflict here means the same file was edited in both places: keep both changes if you
+   can see how, and if you cannot, stop and say so in the run summary rather than discarding
+   either side. If the push fails for credentials or a missing remote, stop and say so too — do
+   not improvise around it.
 5. Mirror to the artifact: `get` `bank/all`, note its `version`, rebuild the document from
    `bank.jsonl` and `set` it with `if_version` set to that version. If the write is refused
    because the version moved, re-read and redo.
