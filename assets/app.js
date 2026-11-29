@@ -209,16 +209,12 @@
     var r = 0, w = 0;
     all.forEach(function (p) { r += p.right || 0; w += p.wrong || 0; });
     var kids = [];
-    if (state.view === "drill" && state.queue.length) {
-      kids.push(el("span", { text: Math.min(state.at + 1, state.queue.length) + " of " + state.queue.length }));
-      kids.push(el("span", { class: "sep", text: "·" }));
-    }
-    kids.push(el("span", { text: (state.meta.streak || 0) + " day streak" }));
-    if (r + w) {
-      kids.push(el("span", { class: "sep", text: "·" }));
-      kids.push(el("span", { text: pct(r / (r + w)) + " of " + (r + w) + " marked right" }));
-    }
+    // Only what you need while answering. The counts live on Progress, where
+    // you go to look at them, instead of sitting above every question.
     if (state.view === "drill") {
+      if (state.queue.length) {
+        kids.push(el("span", { text: Math.min(state.at + 1, state.queue.length) + " of " + state.queue.length }));
+      }
       var set = el("span", { class: "set" });
       ["easy", "hard", "mixed"].forEach(function (t) {
         set.append(el("button", {
