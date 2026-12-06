@@ -1,6 +1,6 @@
 {
- "date": "2026-12-05",
- "generatedOn": "2026-12-05T19:14:04+00:00",
+ "date": "2026-12-06",
+ "generatedOn": "2026-12-06T19:15:34+00:00",
  "generatedBy": "feeds",
  "items": [
   {
@@ -25,11 +25,11 @@
    "why": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to"
   },
   {
-   "title": "GL.iNet admits using reverse shells on routers during breach response",
-   "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+   "title": "Principal Financial Group hit by cyberattack, takes systems offline",
+   "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
    "source": "BleepingComputer",
-   "date": "2026-12-05",
-   "why": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. [...]"
+   "date": "2026-12-06",
+   "why": "Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. [...]"
   },
   {
    "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
