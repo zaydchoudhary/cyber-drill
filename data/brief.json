@@ -1,14 +1,14 @@
 {
- "date": "2026-12-17",
- "generatedOn": "2026-12-17T17:13:22+00:00",
+ "date": "2026-12-18",
+ "generatedOn": "2026-12-18T16:45:22+00:00",
  "generatedBy": "feeds",
  "items": [
   {
-   "title": "Crebri Technologies ERP",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+   "title": "Inductive Automation Ignition",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
    "source": "CISA",
    "date": "2026-12-17",
-   "why": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ERP 1 Vulnerability Weak Password Recovery Mechanism for Forgotten Password Background Critical Infrastructure Sectors:…"
+   "why": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0| =8.3.0|<=8.3.10 Product Status: known_affected, known_not_affected Remediations Vendor fix Inductive Automation has fixed this vulnerability in…"
   },
   {
    "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
@@ -18,25 +18,25 @@
    "why": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel \"zero-day\" vulnerabilities…"
   },
   {
-   "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-   "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+   "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+   "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
    "source": "The Hacker News",
-   "date": "2026-12-17",
-   "why": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories published today. Where a server's setup allows it, each of the two lets an attacker without an account crash a worker process, and command execution has been"
+   "date": "2026-12-18",
+   "why": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. LiteLLM is an open-source AI gateway that sits between a company's applications and its AI model providers, holding the keys for those"
   },
   {
-   "title": "PHP fixes two critical RCE flaws in Apache mod_php",
-   "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+   "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+   "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
    "source": "BleepingComputer",
-   "date": "2026-12-17",
-   "why": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]"
+   "date": "2026-12-18",
+   "why": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior. [...]"
   },
   {
-   "title": "OFFIS DCMTK",
-   "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+   "title": "Lantronix Inc. EDS5000",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
    "source": "CISA",
    "date": "2026-12-17",
-   "why": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031) CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Toolkit 2 Vulnerabilities Out-of-bounds Read, Allocation of…"
+   "why": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware <2.3.0.1R1 (CVE-2026-147700) CVSS Vendor Equipment v3 7.4 Lantronix Inc. EDS5000 Device Server…"
   },
   {
    "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
