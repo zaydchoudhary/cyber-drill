@@ -1,6 +1,6 @@
 {
- "date": "2026-12-19",
- "generatedOn": "2026-12-19T15:53:35+00:00",
+ "date": "2026-12-20",
+ "generatedOn": "2026-12-20T16:06:41+00:00",
  "generatedBy": "feeds",
  "items": [
   {
@@ -25,11 +25,11 @@
    "why": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the"
   },
   {
-   "title": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
-   "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+   "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+   "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
    "source": "BleepingComputer",
-   "date": "2026-12-19",
-   "why": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositories, among dozens of other projects. [...]"
+   "date": "2026-12-20",
+   "why": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]"
   },
   {
    "title": "Inductive Automation Ignition",
