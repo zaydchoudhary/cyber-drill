@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "generatedOn": "2026-12-26T16:50:47+00:00",
+ "date": "2026-12-27",
+ "generatedOn": "2026-12-27T17:22:12+00:00",
  "generatedBy": "feeds",
  "items": [
   {
@@ -25,11 +25,11 @@
    "why": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led"
   },
   {
-   "title": "Orlando Health confirms AI-powered ARTEX cyberattack",
-   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "title": "Vodafone data breach exposes banking details of some UK customers",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
    "source": "BleepingComputer",
-   "date": "2026-12-26",
-   "why": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]"
+   "date": "2026-12-27",
+   "why": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
   },
   {
    "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
