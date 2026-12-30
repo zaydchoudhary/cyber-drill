@@ -159,4 +159,5 @@ questions added with their topics and tiers, and how many flags resolved. One li
 
 ## Feed health
 
-Nothing recorded yet.
+- BleepingComputer: refuses scripted fetches with HTTP 403 on most runs (failed twice on
+  2026-12-30). Skip it when it does; the other four feeds are enough.
